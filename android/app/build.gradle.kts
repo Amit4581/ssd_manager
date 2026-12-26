@@ -72,6 +72,19 @@ android {
     }
 }
 
+// An App Bundle is only built for Play, and Play rejects debug-signed bundles,
+// so stop with a clear message instead of producing one.
+tasks.matching { it.name in setOf("packageReleaseBundle", "signReleaseBundle", "bundleRelease") }.configureEach {
+    doFirst {
+        if (!keystorePropertiesFile.exists()) {
+            throw GradleException(
+                "No upload key: android/key.properties is missing. " +
+                    "Run android/create_upload_key.ps1 once, then build the bundle again."
+            )
+        }
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
