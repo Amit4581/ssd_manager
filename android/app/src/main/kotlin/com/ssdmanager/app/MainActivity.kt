@@ -1,5 +1,6 @@
 package com.ssdmanager.app
 
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -10,6 +11,7 @@ import android.os.Environment
 import android.os.StatFs
 import android.os.storage.StorageManager
 import android.os.storage.StorageVolume
+import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
@@ -39,6 +41,11 @@ class MainActivity : FlutterActivity() {
                     } catch (e: Exception) {
                         result.error("VOLUMES", e.message, null)
                     }
+                }
+                "openFile" -> {
+                    val path = call.argument<String>("path")
+                    val mime = call.argument<String>("mime") ?: "*/*"
+                    result.success(if (path == null) "error" else openFile(File(path), mime))
                 }
                 "scanFiles" -> {
                     val paths = call.argument<List<String>>("paths") ?: emptyList()
@@ -107,6 +114,24 @@ class MainActivity : FlutterActivity() {
         if (!v.isRemovable) return false
         val d = desc.lowercase()
         return d.contains("usb") || d.contains("otg") || !d.contains("sd")
+    }
+
+    /** Opens [file] in another app through this app's FileProvider. */
+    private fun openFile(file: File, mime: String): String {
+        if (!file.exists()) return "missing"
+        return try {
+            val uri = FileProvider.getUriForFile(this, "$packageName.files", file)
+            val view = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, mime)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(Intent.createChooser(view, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+            "done"
+        } catch (e: ActivityNotFoundException) {
+            "noApp"
+        } catch (e: Exception) {
+            "error"
+        }
     }
 
     private fun getVolumes(): List<Map<String, Any?>> {

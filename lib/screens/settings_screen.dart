@@ -142,7 +142,7 @@ class SettingsScreen extends StatelessWidget {
                       children: [
                         Text('SSD Manager', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
                         Text(
-                          tr('Version 1.0.1'),
+                          tr('Version 1.0.2'),
                           style: TextStyle(color: ClayColors.textSecondary, fontSize: 12.5),
                         ),
                         const SizedBox(height: 6),

@@ -44,7 +44,7 @@ void showOpenSourceLicences(BuildContext context) {
   showLicensePage(
     context: context,
     applicationName: 'SSD Manager',
-    applicationVersion: '1.0.1',
+    applicationVersion: '1.0.2',
     applicationLegalese: '© 2026 $kCompanyName · Developed by $kDeveloperName\n'
         '${kSourceCodeUrl.isEmpty ? 'Free software under the GNU GPL v2 or later.' : 'Free software under the GNU GPL v2 or later.\nSource code: $kSourceCodeUrl'}',
   );

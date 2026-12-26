@@ -289,7 +289,9 @@ const Map<String, String> hiStrings = {
   'Copy policy text': 'पॉलिसी टेक्स्ट कॉपी करें',
   'Privacy policy copied': 'प्राइवेसी पॉलिसी कॉपी हो गई',
   'Your files are only on this phone.': 'आपकी फ़ाइलें सिर्फ़ इसी फ़ोन पर हैं।',
-  'Version 1.0.1': 'वर्ज़न 1.0.1',
+  'Version 1.0.2': 'वर्ज़न 1.0.2',
+  'No app found to open this file': 'इस फ़ाइल को खोलने के लिए कोई ऐप नहीं मिला',
+  'Could not open file': 'फ़ाइल नहीं खुल सकी',
   'by ClassDarpan': 'ClassDarpan की ओर से',
   'Developed by Ravi': 'डेवलपर: Ravi',
 

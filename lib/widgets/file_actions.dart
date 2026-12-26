@@ -1,7 +1,8 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:open_filex/open_filex.dart';
+import 'package:flutter/services.dart';
+import 'package:mime/mime.dart';
 import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
 
@@ -105,16 +106,19 @@ class FileActions {
 
   static Future<void> openExternal(BuildContext context, String path) async {
     final messenger = ScaffoldMessenger.of(context);
-    final r = await OpenFilex.open(path);
-    if (r.type != ResultType.done) {
+    String r;
+    try {
+      r = await const MethodChannel('ssd_manager/storage').invokeMethod<String>('openFile', {
+            'path': path,
+            'mime': lookupMimeType(path) ?? '*/*',
+          }) ??
+          'error';
+    } on PlatformException {
+      r = 'error';
+    }
+    if (r != 'done') {
       messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            r.type == ResultType.noAppToOpen
-                ? 'No app found to open this file'
-                : (r.message.isEmpty ? 'Could not open file' : r.message),
-          ),
-        ),
+        SnackBar(content: Text(tr(r == 'noApp' ? 'No app found to open this file' : 'Could not open file'))),
       );
     }
   }
