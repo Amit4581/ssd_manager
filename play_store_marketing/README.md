@@ -14,4 +14,4 @@ Publisher: **ClassDarpan** · Developer: **Ravi** · Package: `com.ssdmanager.ap
 
 All screenshots are real captures of the app with demo files (no personal files).
 
-**Before posting:** replace `<PLAY_LINK>`, `<YOUR_SOURCE_CODE_LINK>` and `<support email>` in the text files.
+**Before posting:** replace `<PLAY_LINK>` and `<support email>` in the text files. Source code: https://github.com/Amit4581/ssd_manager

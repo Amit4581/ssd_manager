@@ -97,7 +97,7 @@ Most phones can only read NTFS (some can't even do that), and the usual answer i
 - No ads, no analytics
 
 Play Store: <PLAY_LINK>
-Source: <YOUR_SOURCE_CODE_LINK>
+Source: https://github.com/Amit4581/ssd_manager
 
 Happy to answer questions. Bug reports very welcome.
 

@@ -62,7 +62,7 @@ SSD Manager opens NTFS drives on Android, read AND write, without formatting. Pl
 Why "All files access"?
 A file manager needs it to show, copy and organise all your files and drives. SSD Manager uses it only for that.
 
-Open source: SSD Manager uses ntfs-3g (GPL). Source code: <YOUR_SOURCE_CODE_LINK>
+Open source: SSD Manager uses ntfs-3g (GPL). Source code: https://github.com/Amit4581/ssd_manager
 
 Works with: NVMe SSD enclosures, SATA SSDs, USB 3.0 pen drives, external hard disks, card readers. Needs a phone with USB OTG.
 
@@ -121,7 +121,7 @@ SSD Manager आपके Android फ़ोन पर NTFS ड्राइव ख
 • कोई विज्ञापन नहीं
 • कोई ट्रैकिंग नहीं, कोई अकाउंट नहीं
 
-ओपन सोर्स: ntfs-3g (GPL)। सोर्स कोड: <YOUR_SOURCE_CODE_LINK>
+ओपन सोर्स: ntfs-3g (GPL)। सोर्स कोड: https://github.com/Amit4581/ssd_manager
 
 SSD Manager डाउनलोड करें और अपनी SSD को फ़ोन के साथ इस्तेमाल करें।
 

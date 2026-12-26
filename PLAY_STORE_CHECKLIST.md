@@ -36,7 +36,7 @@ Upload `build/app/outputs/bundle/release/app-release.aab`. Use Play App Signing 
 ### 2. GPL obligation (because of ntfs-3g)
 The app includes ntfs-3g (GPL v2+), so the whole app is distributed under the GPL:
 - Publish the app's complete source code (e.g. a public GitHub repository), including `android/app/src/main/cpp/`.
-- Put that URL in `kSourceCodeUrl` in `lib/screens/about_screen.dart`, and mention it in the store description.
+- Done: `kSourceCodeUrl` points to https://github.com/Amit4581/ssd_manager, and the store description links to it.
 
 ### 3. Privacy policy URL
 Play needs a public URL. Host the text from Settings > Privacy policy ("Copy policy text") on any public page (GitHub Pages, Google Sites). Add your contact email in `kContactEmail`.

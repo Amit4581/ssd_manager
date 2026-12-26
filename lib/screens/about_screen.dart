@@ -10,7 +10,7 @@ import '../l10n/strings.dart';
 /// Where the app's complete source code is published. ntfs-3g is GPL, so the
 /// app must offer its source. Set this to your public repository before
 /// releasing (for example a GitHub URL).
-const kSourceCodeUrl = '';
+const kSourceCodeUrl = 'https://github.com/Amit4581/ssd_manager';
 
 /// Publisher and developer shown in Settings, the licence page and the privacy policy.
 const kCompanyName = 'ClassDarpan';
