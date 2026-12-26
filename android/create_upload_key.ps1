@@ -1,4 +1,4 @@
-# Creates the Play Store upload key for SSD Manager (run once) and writes
+﻿# Creates the Play Store upload key for SSD Manager (run once) and writes
 # android/key.properties so `flutter build appbundle --release` signs with it.
 # Your password is typed only into this window. key.properties is git-ignored.
 
@@ -33,7 +33,12 @@ if ($LASTEXITCODE -ne 0) {
     Remove-Item $props
     throw 'That password does not open the key. key.properties was not saved. Run the script again.'
 }
+# Certificate (public part only) for Play Console's "Request upload key reset".
+$pem = Join-Path ([Environment]::GetFolderPath('Desktop')) 'upload_certificate.pem'
+& $keytool -export -rfc -keystore $keystore -alias upload -storepass $plain -file $pem | Out-Null
 Write-Host ''
+Write-Host "Certificate for Play Console saved: $pem"
 Write-Host 'Done. key.properties is saved.'
 Write-Host "BACK UP $keystore and your password (e.g. Google Drive + a password manager)."
 Write-Host 'Now build:  flutter build appbundle --release'
+
