@@ -5,6 +5,41 @@ Character limits are checked (title 30, short description 80, full description 4
 
 ---
 
+## Release: Play Console > Production > Create new release
+
+### Release name (50 max, only you see it)
+```
+1.0.1 (2) - First release
+```
+
+### Release notes (500 max per language)
+Paste this whole block into the "Release notes" box. Play shows each user the language of their phone.
+```
+<en-US>
+Welcome to SSD Manager!
+• Open NTFS SSDs, pen drives and hard disks. Read and write, no formatting
+• Copy phone ⇄ SSD into any folder
+• Send files to your PC over Wi-Fi, no cable
+• Clean up storage: large files and duplicates
+• Recycle bin for safe delete
+• Long-press menu for quick actions
+• English and Hindi
+• No ads, no tracking
+</en-US>
+<hi-IN>
+SSD Manager में आपका स्वागत है!
+• NTFS SSD, पेन ड्राइव और हार्ड डिस्क खोलें, बिना फ़ॉर्मेट
+• फ़ोन ⇄ SSD किसी भी फ़ोल्डर में कॉपी
+• Wi-Fi से कंप्यूटर पर फ़ाइलें भेजें
+• बड़ी और डुप्लिकेट फ़ाइलें हटाकर जगह खाली करें
+• सुरक्षित डिलीट के लिए रीसायकल बिन
+• English और हिन्दी
+• कोई विज्ञापन नहीं
+</hi-IN>
+```
+
+---
+
 ## English (default)
 
 ### App name (30 max)
